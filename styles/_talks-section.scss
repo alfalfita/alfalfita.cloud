@@ -4,6 +4,38 @@
   }
 }
 
+/* ── Group label: ——— RECIENTES ——— */
+.talks-group {
+  &:not(:last-of-type) {
+    margin-bottom: 40px;
+  }
+}
+
+.talks-group__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 24px;
+
+  @media (min-width: 768px) {
+    font-size: 12px;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+  }
+}
+
+/* ── Talk list ─────────────────────────────────────── */
 .talks {
   text-align: center;
   width: 100%;
@@ -17,7 +49,7 @@
     width: 100%;
 
     &:not(:last-child) {
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
     &::before {
@@ -28,9 +60,10 @@
       content: '';
       height: 100%;
       left: 0;
+      opacity: 0.5;
       position: absolute;
       top: 0;
-      width: 30px;
+      width: 28px;
     }
   }
 }
@@ -38,9 +71,40 @@
 .talk-link {
   span {
     display: block;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+    transition: color 0.15s;
+  }
+
+  &:hover span {
+    color: var(--orange);
   }
 
   .talk-link__date {
-    font-size: 16px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-faint);
+    margin-top: 2px;
+
+    @media (min-width: 768px) {
+      font-size: 13px;
+    }
+  }
+}
+
+/* ── Section CTA ───────────────────────────────────── */
+.section-cta-link {
+  display: block;
+  text-align: center;
+  margin-top: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange);
+  letter-spacing: 0.01em;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.75;
   }
 }
